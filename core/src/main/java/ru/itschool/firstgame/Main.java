@@ -5,6 +5,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
@@ -15,10 +16,12 @@ public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
     OrthographicCamera camera;
     Vector3 tap;
+    BitmapFont font;
     private Texture imgGhost;
     private Texture imgBackGround;
     Sound[] sndDeath = new Sound[15];
     Ghost[] ghosts = new Ghost[20];
+    int kills;
 
     // Подготвка. Вызывается 1 раз
     @Override
@@ -27,6 +30,7 @@ public class Main extends ApplicationAdapter {
         camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
         tap = new Vector3();
         batch = new SpriteBatch();
+        font = new BitmapFont();
 
         imgGhost = new Texture("ghost.png");
         imgBackGround = new Texture("grave.jpg");
@@ -54,6 +58,7 @@ public class Main extends ApplicationAdapter {
                 if(ghosts[i].isTapped(tap.x, tap.y)){
                     ghosts[i].isAlive = false;
                     ghosts[i].x = -10000;
+                    kills++;
                     sndDeath[MathUtils.random(0, 14)].play();
                 }
             }
@@ -74,6 +79,7 @@ public class Main extends ApplicationAdapter {
         for (int i = 0; i < ghosts.length; i++) {
             batch.draw(imgGhost, ghosts[i].x, ghosts[i].y, ghosts[i].width, ghosts[i].height);
         }
+        font.draw(batch, "kills: "+kills, 0, SCR_HEIGHT);
         batch.end();
     }
 
