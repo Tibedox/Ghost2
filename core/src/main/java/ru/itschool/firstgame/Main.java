@@ -30,7 +30,7 @@ public class Main extends ApplicationAdapter {
         camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
         tap = new Vector3();
         batch = new SpriteBatch();
-        font = new BitmapFont();
+        font = new BitmapFont(Gdx.files.internal("ghost64.fnt"));
 
         imgGhost = new Texture("ghost.png");
         imgBackGround = new Texture("grave.jpg");
