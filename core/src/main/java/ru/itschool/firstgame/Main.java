@@ -69,6 +69,9 @@ public class Main extends ApplicationAdapter {
         }
 
         // события игры
+        if(kills == ghosts.length){
+            gameOver = true;
+        }
         for (int i = 0; i < ghosts.length; i++) {
             Ghost ghost = ghosts[i];
             if (ghost.isAlive){
@@ -100,7 +103,9 @@ public class Main extends ApplicationAdapter {
     }
 
     String timeToString(){
-        timeCurrent = TimeUtils.millis()-timeStartGame;
+        if(!gameOver){
+            timeCurrent = TimeUtils.millis()-timeStartGame;
+        }
         long sec = timeCurrent/1000%60;
         long min = timeCurrent/1000/60%60;
         long hour = timeCurrent/1000/60/60;
