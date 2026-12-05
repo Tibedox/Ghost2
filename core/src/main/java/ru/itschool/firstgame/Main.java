@@ -9,6 +9,7 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
 import com.badlogic.gdx.math.Vector3;
+import com.badlogic.gdx.utils.TimeUtils;
 
 public class Main extends ApplicationAdapter {
     public static final int SCR_WIDTH = 1280, SCR_HEIGHT = 720;
@@ -22,6 +23,7 @@ public class Main extends ApplicationAdapter {
     Sound[] sndDeath = new Sound[15];
     Ghost[] ghosts = new Ghost[20];
     int kills;
+    long timeCurrent, timeStartGame;
 
     // Подготвка. Вызывается 1 раз
     @Override
@@ -45,6 +47,7 @@ public class Main extends ApplicationAdapter {
         for (int i = 0; i < ghosts.length; i++) {
             ghosts[i] = new Ghost();
         }
+        timeStartGame = TimeUtils.millis();
     }
 
     // Игровой цикл (отображение, получение данных от пользоваиеля, обработка). Бесконечное кол-во раз
@@ -65,6 +68,8 @@ public class Main extends ApplicationAdapter {
         }
 
         // события игры
+        timeCurrent = TimeUtils.millis()-timeStartGame;
+        timeCurrent = timeCurrent/1000;
         for (int i = 0; i < ghosts.length; i++) {
             Ghost ghost = ghosts[i];
             if (ghost.isAlive){
@@ -79,7 +84,8 @@ public class Main extends ApplicationAdapter {
         for (int i = 0; i < ghosts.length; i++) {
             batch.draw(imgGhost, ghosts[i].x, ghosts[i].y, ghosts[i].width, ghosts[i].height);
         }
-        font.draw(batch, "kills: "+kills, 0, SCR_HEIGHT);
+        font.draw(batch, "kills: "+kills, 10, SCR_HEIGHT-10);
+        font.draw(batch, "time:"+timeCurrent, SCR_WIDTH-300, SCR_HEIGHT-10);
         batch.end();
     }
 
