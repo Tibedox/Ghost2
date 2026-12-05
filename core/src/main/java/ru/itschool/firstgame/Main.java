@@ -24,6 +24,7 @@ public class Main extends ApplicationAdapter {
     Ghost[] ghosts = new Ghost[20];
     int kills;
     long timeCurrent, timeStartGame;
+    boolean gameOver = false;
 
     // Подготвка. Вызывается 1 раз
     @Override
@@ -68,8 +69,6 @@ public class Main extends ApplicationAdapter {
         }
 
         // события игры
-        timeCurrent = TimeUtils.millis()-timeStartGame;
-        timeCurrent = timeCurrent/1000;
         for (int i = 0; i < ghosts.length; i++) {
             Ghost ghost = ghosts[i];
             if (ghost.isAlive){
@@ -85,7 +84,7 @@ public class Main extends ApplicationAdapter {
             batch.draw(imgGhost, ghosts[i].x, ghosts[i].y, ghosts[i].width, ghosts[i].height);
         }
         font.draw(batch, "kills: "+kills, 10, SCR_HEIGHT-10);
-        font.draw(batch, "time:"+timeCurrent, SCR_WIDTH-300, SCR_HEIGHT-10);
+        font.draw(batch, timeToString(), SCR_WIDTH-180, SCR_HEIGHT-10);
         batch.end();
     }
 
@@ -98,5 +97,13 @@ public class Main extends ApplicationAdapter {
         for (int i = 0; i < sndDeath.length; i++) {
             sndDeath[i].dispose();
         }
+    }
+
+    String timeToString(){
+        timeCurrent = TimeUtils.millis()-timeStartGame;
+        long sec = timeCurrent/1000%60;
+        long min = timeCurrent/1000/60%60;
+        long hour = timeCurrent/1000/60/60;
+        return hour+":"+min/10+min%10+":"+sec/10+sec%10;
     }
 }
